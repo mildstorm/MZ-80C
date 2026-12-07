@@ -190,5 +190,5 @@ MZ-80C/
 | 2026-12-07 | MAME 소스에 이 기계 전용 드라이버 `mz80c`를 추가(덤프를 그대로 읽어 체크섬 경고 없음). 패치와 빌드 스크립트를 [`mame/`](mame/)에 저장 |
 
 ## 참고
-- Sharp MZ-80K 개요·회로: <https://original.sharpmz.org/mz-80k/>
-- MZ-80K 모니터 SP-1002 및 CG-ROM 덤프: sharpmz.org, MAME `mz80k` 드라이버 ROM 셋
+- Sharp MZ 시리즈 자료 (MZ-80K 포함): <https://www.sharpmz.net/> (옛 주소 sharpmz.org에서 이전. `original.sharpmz.org`는 2026-12-07 현재 접속 불가)
+- MZ-80K 모니터 SP-1002 및 CG-ROM 덤프: <https://www.sharpmz.net/mz-80k/dldrom.htm>, MAME [`mz80.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/sharp/mz80.cpp) ROM 세트 (2026-12-07 접속 확인)
