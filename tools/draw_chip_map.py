@@ -63,7 +63,7 @@ for r in chips:
 
 cv.save(os.path.join(ROOT, 'analysis/chip_placement_map.jpg'), quality=90)
 lines += ['', '같은 품번끼리는 전기적으로 바꿔 꽂을 수 있는 경우가 많지만, **ROM(U35 M-ROM 2732, U50 CG-ROM 2716)은 내용이 달라 반드시 제자리**에 꽂아야 합니다. '
-          '4116 DRAM(U1–U24)은 소켓 없이 납땜되어 있는 것으로 보입니다.', '']
+          '4116 DRAM(U1–U24)도 소켓에 꽂혀 있습니다 (사용자 확인). 뺄 때 위치와 방향을 기록해 두십시오.', '']
 with open(os.path.join(ROOT, 'docs/04-chip-placement.md'), 'w', encoding='utf-8', newline='\n') as f:
     f.write('\n'.join(lines))
 print('wrote analysis/chip_placement_map.jpg, docs/04-chip-placement.md, chips:', len(chips))
