@@ -30,6 +30,7 @@ IC 84개를 기능 블록별 색으로 표시한 배치도입니다. 굵은 자�
 | [03-bom](docs/03-bom.md) | 부품표 (표기·블록·역할) |
 | [04-chip-placement](docs/04-chip-placement.md) | 칩 방향 (노치·1번 핀), 같은 품번 자리 |
 | [05-rom-dump-list](docs/05-rom-dump-list.md) | ROM 덤프 해시, 모니터 문자열, CG-ROM 글꼴 |
+| [06-rom-comparison](docs/06-rom-comparison.md) | Sharp 원본 ROM(SP-1002, 일본판·유럽판 CG)과 바이트 비교 |
 
 그림은 스크립트로 다시 만들 수 있습니다: `python tools/draw_block_map.py` (블록 배치도 + docs/03), `python tools/draw_chip_map.py` (칩 방향도 + docs/04). 부품을 고칠 때는 `data/bom.csv`만 수정하고 두 스크립트를 다시 실행합니다.
 
@@ -177,6 +178,7 @@ MZ-80C/
 | 2026-12-07 | 사진 26장 촬영·업로드, 기종 판정(MZ-80K 호환 국산 클론), 초기 분석 및 진단 계획 작성 |
 | 2026-12-07 | IC 84개 전수 판독·위치 기록(`data/bom.csv`), IC 블록도·블록 배치도·칩 방향도 작성. 날짜 코드 8308 발견 → 조립 시기 1983년 2월 이후로 정정. ROM 덤프를 진단 첫 단계로 이동 |
 | 2026-12-07 | T48로 ROM 2개 덤프 (각 2회 일치). U35 = "MZ MONITOR VER4.0" 수정 모니터, U50 = 가타카나 자리를 한글 자모로 바꾼 CG-ROM → [docs/05](docs/05-rom-dump-list.md) |
+| 2026-12-07 | Sharp 원본 ROM과 비교: U35 = SP-1002를 고친 판(63% 같은 자리 일치, 비트 손상 흔적 없음), U50 = 일본판 CG의 가타카나 → 한글 자모, ¥ → ₩ (나머지 192자 동일) → [docs/06](docs/06-rom-comparison.md) |
 
 ## 참고
 - Sharp MZ-80K 개요·회로: <https://original.sharpmz.org/mz-80k/>
