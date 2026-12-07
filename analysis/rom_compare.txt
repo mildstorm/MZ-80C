@@ -1,0 +1,143 @@
+# Files
+rom/U35_M-ROM_V4.bin      4096 bytes  sum=0x0006BA9E  crc32=749CCCF4  sha1=8a3e742827f02a0fa0d8baeafe4e120210c169b8
+rom/U50_CG-ROM.bin        2048 bytes  sum=0x00018A93  crc32=C6349FA4  sha1=38439c047be175174235304ef7677c49002696d1
+ref/sharp/sp1002.rom      4096 bytes  sum=0x0006B7AD  crc32=2223E677  sha1=518ffbe2333582ab36e6d76d1e03879a246ffa1c
+ref/sharp/80kcg.rom       2048 bytes  sum=0x0001AA88  crc32=9B2FB88B  sha1=6d4d120bd0e3a8c781c581e3c379a39db610a4d2
+ref/sharp/80kcgj.rom      2048 bytes  sum=0x00017A45  crc32=7767F11E  sha1=8dc88d088b2e7d3198bf856bd44d364fb6e5cfa4
+
+# U35 vs SP-1002
+same byte at same address: 2594 / 4096 (63.3%)
+matching blocks >= 16 bytes: 29, covering 2525 bytes (61.6%) of SP-1002
+  SP-1002 0000-000F -> U35 0000-000F    16 bytes  shift +0
+  SP-1002 0012-0053 -> U35 0012-0053    66 bytes  shift +0
+  SP-1002 0057-0069 -> U35 0055-0067    19 bytes  shift -2
+  SP-1002 0131-0143 -> U35 0131-0143    19 bytes  shift +0
+  SP-1002 017F-0195 -> U35 017F-0195    23 bytes  shift +0
+  SP-1002 01C6-01D7 -> U35 01C6-01D7    18 bytes  shift +0
+  SP-1002 021C-03D5 -> U35 021C-03D5   442 bytes  shift +0
+  SP-1002 03D9-0421 -> U35 03D9-0421    73 bytes  shift +0
+  SP-1002 0425-048F -> U35 0425-048F   107 bytes  shift +0
+  SP-1002 04AD-04D1 -> U35 04AD-04D1    37 bytes  shift +0
+  SP-1002 04D3-0512 -> U35 04D3-0512    64 bytes  shift +0
+  SP-1002 0562-05B4 -> U35 0562-05B4    83 bytes  shift +0
+  SP-1002 0601-0632 -> U35 0601-0632    50 bytes  shift +0
+  SP-1002 066A-067B -> U35 0669-067A    18 bytes  shift -1
+  SP-1002 0700-0755 -> U35 0700-0755    86 bytes  shift +0
+  SP-1002 07A4-07BB -> U35 07A4-07BB    24 bytes  shift +0
+  SP-1002 07C9-07F6 -> U35 07C9-07F6    46 bytes  shift +0
+  SP-1002 085B-08A5 -> U35 085B-08A5    75 bytes  shift +0
+  SP-1002 08BD-093D -> U35 08BD-093D   129 bytes  shift +0
+  SP-1002 0940-0986 -> U35 0940-0986    71 bytes  shift +0
+  SP-1002 0989-099E -> U35 0989-099E    22 bytes  shift +0
+  SP-1002 09A1-09DD -> U35 09A1-09DD    61 bytes  shift +0
+  SP-1002 09EF-0A5C -> U35 09EF-0A5C   110 bytes  shift +0
+  SP-1002 0AC9-0BB8 -> U35 0AC9-0BB8   240 bytes  shift +0
+  SP-1002 0CC6-0DE4 -> U35 0CC6-0DE4   287 bytes  shift +0
+  SP-1002 0E35-0E50 -> U35 0E35-0E50    28 bytes  shift +0
+  SP-1002 0E6A-0EE0 -> U35 0E6A-0EE0   119 bytes  shift +0
+  SP-1002 0F1D-0F42 -> U35 0F1A-0F3F    38 bytes  shift -3
+  SP-1002 0F49-0FE2 -> U35 0F49-0FE2   154 bytes  shift +0
+changed regions (> 8 bytes on either side):
+  replace SP-1002 007D-007D (  1)  U35 0076-0086 ( 17)
+  replace SP-1002 0097-00AB ( 21)  U35 009E-009E (  1)
+  replace SP-1002 00B2-00B2 (  1)  U35 00A7-00C6 ( 32)
+  replace SP-1002 00B5-00F2 ( 62)  U35 00CC-00CC (  1)
+  replace SP-1002 00F5-00F6 (  2)  U35 00CF-00DC ( 14)
+  replace SP-1002 0103-0104 (  2)  U35 00EB-00FB ( 17)
+  replace SP-1002 010B-0115 ( 11)  U35 0102-0102 (  1)
+  replace SP-1002 011E-011E (  1)  U35 0108-0118 ( 17)
+  insert  SP-1002 016B-016B (  0)  U35 0167-016F (  9)
+  replace SP-1002 0196-01A7 ( 18)  U35 0196-01AB ( 22)
+  replace SP-1002 0218-021B (  4)  U35 0210-021B ( 12)
+  replace SP-1002 055F-0561 (  3)  U35 0553-0561 ( 15)
+  insert  SP-1002 0601-0601 (  0)  U35 05F5-0600 ( 12)
+  delete  SP-1002 0636-063E (  9)  U35 0638-0638 (  0)
+  insert  SP-1002 065D-065D (  0)  U35 0654-065C (  9)
+  delete  SP-1002 067F-0687 (  9)  U35 0680-0680 (  0)
+  delete  SP-1002 0698-06A0 (  9)  U35 0690-0690 (  0)
+  insert  SP-1002 06B2-06B2 (  0)  U35 069F-06B1 ( 19)
+  insert  SP-1002 07A4-07A4 (  0)  U35 0798-07A3 ( 12)
+  replace SP-1002 082E-0831 (  4)  U35 0824-0831 ( 14)
+  replace SP-1002 0833-0841 ( 15)  U35 0833-083B (  9)
+  replace SP-1002 0851-0857 (  7)  U35 084A-0857 ( 14)
+  replace SP-1002 08AE-08B2 (  5)  U35 08AA-08B2 (  9)
+  replace SP-1002 0A84-0AAC ( 41)  U35 0A81-0A81 (  1)
+  insert  SP-1002 0AC3-0AC3 (  0)  U35 0A94-0A9C (  9)
+  replace SP-1002 0AC4-0AC5 (  2)  U35 0A9E-0AC5 ( 40)
+  insert  SP-1002 0BD3-0BD3 (  0)  U35 0BD5-0C3B (103)
+  replace SP-1002 0BD4-0BD4 (  1)  U35 0C3D-0C48 ( 12)
+  replace SP-1002 0BDA-0BDA (  1)  U35 0C52-0C6C ( 27)
+  replace SP-1002 0BDC-0BF2 ( 23)  U35 0C6E-0C6E (  1)
+  replace SP-1002 0BFB-0C07 ( 13)  U35 0C7A-0C7B (  2)
+  replace SP-1002 0C0E-0C11 (  4)  U35 0C7F-0C8F ( 17)
+  insert  SP-1002 0C13-0C13 (  0)  U35 0C91-0CB5 ( 37)
+  replace SP-1002 0C14-0C15 (  2)  U35 0CB7-0CC0 ( 10)
+  replace SP-1002 0C17-0C35 ( 31)  U35 0CC2-0CC2 (  1)
+  replace SP-1002 0C38-0CC5 (142)  U35 0CC5-0CC5 (  1)
+  replace SP-1002 0DE8-0DE8 (  1)  U35 0DED-0DFD ( 17)
+  insert  SP-1002 0E16-0E16 (  0)  U35 0E0E-0E2D ( 32)
+  replace SP-1002 0E18-0E31 ( 26)  U35 0E30-0E31 (  2)
+  replace SP-1002 0EE1-0EE2 (  2)  U35 0EE1-0EEC ( 12)
+  replace SP-1002 0EEB-0EF7 ( 13)  U35 0EF5-0EF7 (  3)
+  replace SP-1002 0FE5-0FFF ( 27)  U35 0FEA-0FFF ( 22)
+isolated single-byte differences (4 equal bytes on both sides), bit-rot check:
+  04AC  SP-1002 97  U35 99  (3 bits differ)
+  04D2  SP-1002 97  U35 99  (3 bits differ)
+U35 strings (>= 5 printable chars):
+  0131 'FOUND '
+  0138 'LOADING '
+  0141 '** MZ'
+  0147 'MONITOR VER4.0'
+  01B5 'CHECKSUM ERROR'
+  0387 '~/_~/W'
+  03E9 '0123456789ABCDEF'
+  046C 'WRITING '
+  0723 ' PLAY'
+  072A ' RECORD.'
+  0AC9 "!#%')*"
+  0AD1 'acegij]_"$&( '
+  0AE1 'bdfh`\\^'
+  0AEE '+13QETUOkqs'
+  0B01 'WRYIPpr'
+  0B0F '57ADGJL[uw'
+  0B21 'SFHKltv'
+  0B2F '9;ZCBMn'
+  0B41 'XVNomxz'
+  0CC6 ' ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+  0CE6 '0123456789-=;/.,'
+  0D27 '!"#$%&\'()+*'
+  0D8D '`abcdefghpqrstuvwxyz{|}~i'
+  0E21 'RAM CLR'
+SP-1002 strings (>= 5 printable chars):
+  0131 'FOUND '
+  0138 'LOADING '
+  0141 '**  MONITOR SP-1002  **'
+  0196 'LOADGOTOSSSGFD'
+  01B5 '"CHECK SUM ERROR"'
+  0387 '~/_~/W'
+  03E9 '0123456789ABCDEF'
+  046C 'WRITING '
+  0723 ' PLAY'
+  072A ' RECORD.'
+  0AC9 "!#%')*"
+  0AD1 'acegij]_"$&( '
+  0AE1 'bdfh`\\^'
+  0AEE '+13QETUOkqs'
+  0B01 'WRYIPpr'
+  0B0F '57ADGJL[uw'
+  0B21 'SFHKltv'
+  0B2F '9;ZCBMn'
+  0B41 'XVNomxz'
+  0BE7 'abcdefghikj/*.- !"#$%&\'()O,Q+WIU'
+  0C21 'RYTPE'
+  0C87 ';:p<qZ=CV?'
+  0C9D '6z~3KL'
+  0CA4 'l[xA54t08u9Mon2wvrsG|S1NmHF}D'
+  0CC2 'XyB` ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+  0CE6 '0123456789-=;/.,'
+  0D27 '!"#$%&\'()+*'
+  0D8D '`abcdefghpqrstuvwxyz{|}~i'
+
+# U50 vs character generators
+80kcgj (Japanese)  same 192 / 256, differ  64: 81-BF, DD
+80kcg (European)   same 172 / 256, differ  84: 1B, 58, 5A, 81-BF, C5, CE, D0-DE, E8

@@ -1,6 +1,8 @@
 # 06. 원본 Sharp ROM과 비교 (2026-12-07)
 
-이 기계의 ROM 덤프([05](05-rom-dump-list.md))를 Sharp MZ-80K 원본 ROM과 바이트 단위로 비교했습니다. 원본 ROM은 비교에만 쓰고 이 저장소에는 넣지 않습니다 (Sharp 저작권).
+이 기계의 ROM 덤프([05](05-rom-dump-list.md))를 Sharp MZ-80K 원본 ROM과 바이트 단위로 비교했습니다. 원본 ROM은 다시 비교할 수 있도록 [`ref/sharp/`](../ref/sharp/)에 보관합니다 (저작권은 Sharp에 있으며 비교·보존 목적).
+
+다시 비교하기: `python tools/compare_rom.py` → [`analysis/rom_compare.txt`](../analysis/rom_compare.txt) (해시, 일치 구간, 바뀐 구간, 문자열), [`analysis/cgrom_compare.png`](../analysis/cgrom_compare.png) (일본판과 다른 글자 64개).
 
 ## 비교에 쓴 원본
 
@@ -52,6 +54,8 @@
 - `81`–`BF` (63자): 일본판의 **가타카나** → **한글 자모** (기본 자모, 쌍자음, 겹받침)
 - `DD`: 일본판의 **¥** → **₩** (원화 기호. 가로줄 2개가 있는 W)
 - 나머지 192자 (영문·숫자·그래픽·日月火水… 한자)는 일본판과 바이트까지 같습니다.
+
+![일본판 CG ↔ U50](../analysis/cgrom_compare.png)
 
 ## 정리
 

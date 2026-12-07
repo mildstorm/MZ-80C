@@ -6,3 +6,5 @@
 *.py  text eol=lf
 *.csv text eol=lf
 *.html text eol=lf
+*.rom binary
+*.txt text eol=lf
