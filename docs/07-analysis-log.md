@@ -147,6 +147,54 @@
 - 키보드는 떼어 둔 상태입니다. 모니터는 키 입력 없이도 시작 화면까지는 나오므로 진단에 지장이 없습니다.
 - ROM을 다시 꽂을 때는 D2732D를 M-ROM(U35) 자리에, HN462716을 CG-ROM(U50) 자리에 꽂습니다. 노치 방향은 [04](04-chip-placement.md)를 봅니다.
 
+### 9. MAME 에뮬레이터 부팅 시험
+
+이 기계의 ROM 두 개를 MAME의 `mz80kj`(Sharp MZ-80K 일본판) 드라이버에 넣어 부팅해 봤습니다. 비교 기준으로는 Sharp 원본 ROM을 썼습니다.
+
+**MAME 빌드**
+
+- 소스 트리 `D:\msys64\home\milds\mame`(MAME 0.289)에서 mz80 드라이버만 들어간 실행 파일 `mz80.exe`를 만들었습니다.
+- **반드시 UCRT64 환경으로 셸을 띄워야 합니다.** bash를 띄우기 전에 `MSYSTEM=UCRT64`를 설정합니다.
+  - `bash -lc` 안에서 export하면 로그인 프로필이 먼저 MSYS 환경으로 초기화합니다.
+  - 그러면 genie가 컴파일러 경로를 `D:/msys64/usr/bin/gcc`로 잘못 만듭니다.
+
+  ```
+  $env:MSYSTEM='UCRT64'; $env:CHERE_INVOKING='1'
+  D:\msys64\usr\bin\bash.exe -lc 'make SUBTARGET=mz80 SOURCES=src/mame/sharp/mz80.cpp MINGW64=/ucrt64 REGENIE=1 -j4'
+  ```
+
+- 기존 `build/mingw-gcc/obj/x64/Release/emu.h.gch`(2026-11-02)는 현재 GCC 16.2가 invalid로 거부했습니다. 그래서 `emu.h.gch.old`로 이름을 바꾸고 새로 만들었습니다.
+- `-j12`에서는 `emumem_mview.cpp` 컴파일 중 메모리가 부족했습니다. `-j4`로 빌드했습니다.
+
+**ROM 세트 구성** (`python tools/mame_boot.py` → `build/mame/`, 저장소에는 올리지 않음)
+
+| MAME 파일 | 원본 세트 (`sharp`) | 이 기계 (`mz80c`) | 비고 |
+| --- | --- | --- | --- |
+| `sp1002.rom` | `ref/sharp/sp1002.rom` | `rom/U35_M-ROM_V4.bin` | 모니터 `$0000` |
+| `mz80k.jpn` | `80kcgj` 비트 반전 | U50 비트 반전 | 화면이 실제로 그리는 CG입니다. MAME `mz80kj`는 비트 0을 왼쪽 점으로 그리고, 우리 덤프는 비트 7이 왼쪽입니다 |
+| `80kcgj.rom` | `80kcgj` | U50 | 둘째 CG 뱅크 (화면에는 안 씀) |
+| `mz80kfdif.rom` | `FF` × 1KB | `FF` × 1KB | 플로피 인터페이스 ROM. 이 보드에는 없고 덤프도 없음 |
+
+- 체크섬이 다른 파일이 있으면 MAME는 "WRONG CHECKSUMS" 경고를 내고 키 입력을 기다리며 멈춥니다.
+- `-seconds_to_run`을 300초 이하로 주면 이 경고 화면이 생략됩니다 (`ui.cpp`).
+- 실행이 끝나기 전에 Lua 스크립트(`-autoboot_script`)가 6초 시점에 스냅샷을 찍습니다. 이어서 VRAM 4–11행에 문자 코드 00–FF를 써 넣고 한 번 더 찍습니다.
+
+**결과**
+
+| | 원본 SP-1002 + 일본판 CG | 이 기계 U35 + U50 |
+| --- | --- | --- |
+| 부팅 화면 | ![](../analysis/mame_boot_sharp.png) | ![](../analysis/mame_boot_mz80c.png) |
+| 문자 00–FF | ![](../analysis/mame_chars_sharp.png) | ![](../analysis/mame_chars_mz80c.png) |
+
+- 이 기계 ROM으로 **`** MZ MONITOR VER4.0 **`와 `*` 프롬프트까지 정상 부팅**합니다.
+  - 리셋 → 초기화 → 화면 지우기 → 문구 출력 → 키 입력 대기까지, 모니터 코드가 에뮬레이터에서 동작합니다.
+  - 따라서 이 ROM 내용으로 MZ-80K 하드웨어(같은 메모리 맵·8255·VRAM 주소)에서 부팅할 수 있습니다.
+- 문자표의 `80`–`BF` 줄에 원본은 가타카나, 이 기계는 **한글 자모**가 나옵니다. 나머지는 같습니다.
+- 결론:
+  - 이 보드는 **ROM 기준으로 MZ-80K와 호환됩니다**. 고장 원인은 ROM이 아니라 하드웨어 쪽입니다.
+  - 실물이 고쳐지면 화면에 위 오른쪽 그림과 같은 시작 문구가 나와야 합니다.
+- 한계: 이 시험은 ROM만 확인합니다. 보드의 개조 회로(비디오 출력, 74150 등)가 원본과 다르면 실물 동작은 다를 수 있습니다.
+
 ### 남은 질문
 
 - 전원 패드 "−12V" 실크: 실제로 4116 V<sub>DD</sub>(+12V)로 가는지, 극성은 어떤지
@@ -158,5 +206,5 @@
 ### 다음 작업 후보
 
 1. 전원부 측정 (README 4절 단계 1)
-2. MAME `mz80kj`에 이 ROM 두 개를 넣어 에뮬레이터 부팅 화면 확인 (실물과 비교할 기준 화면)
-3. U35 디스어셈블 (VER4.0 변경점 정리)
+2. ~~MAME `mz80kj`에 이 ROM 두 개를 넣어 에뮬레이터 부팅 화면 확인~~ → 9절에서 완료
+3. U35 디스어셈블 (VER4.0 변경점 정리). MAME 디버거(`mz80.exe mz80kj -debug`)로 직접 따라가 볼 수 있음

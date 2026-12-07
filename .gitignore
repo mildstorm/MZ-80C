@@ -4,3 +4,4 @@ Thumbs.db
 desktop.ini
 __pycache__/
 rom/*_read*.bin
+build/

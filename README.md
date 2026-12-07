@@ -34,7 +34,7 @@ IC 84개를 기능 블록별 색으로 표시한 배치도입니다. 굵은 자�
 | [07-analysis-log](docs/07-analysis-log.md) | **분석 작업 기록**: 무엇을 어떻게 했는지, 판단 근거, 실수와 교훈 (날짜별로 이어 씀) |
 | [ref/sharp](ref/sharp/) | 비교용 Sharp 원본 ROM (SP-1002, 80kcg, 80kcgj)과 출처·해시 |
 
-그림은 스크립트로 다시 만들 수 있습니다: `python tools/draw_block_map.py` (블록 배치도 + docs/03), `python tools/draw_chip_map.py` (칩 방향도 + docs/04), `python tools/draw_cgrom.py` (CG-ROM 글꼴), `python tools/compare_rom.py` (원본 ROM 비교 결과 + 글꼴 비교 그림), `python tools/grid_crop.py` (좌표 격자 크롭). 부품을 고칠 때는 `data/bom.csv`만 수정하고 두 스크립트를 다시 실행합니다.
+그림은 스크립트로 다시 만들 수 있습니다: `python tools/draw_block_map.py` (블록 배치도 + docs/03), `python tools/draw_chip_map.py` (칩 방향도 + docs/04), `python tools/draw_cgrom.py` (CG-ROM 글꼴), `python tools/compare_rom.py` (원본 ROM 비교 결과 + 글꼴 비교 그림), `python tools/mame_boot.py` (MAME 부팅 화면, mz80 빌드 필요), `python tools/grid_crop.py` (좌표 격자 크롭). 부품을 고칠 때는 `data/bom.csv`만 수정하고 두 스크립트를 다시 실행합니다.
 
 ---
 
@@ -184,6 +184,7 @@ MZ-80C/
 | 2026-12-07 | T48로 ROM 2개 덤프 (각 2회 일치). U35 = "MZ MONITOR VER4.0" 수정 모니터, U50 = 가타카나 자리를 한글 자모로 바꾼 CG-ROM → [docs/05](docs/05-rom-dump-list.md) |
 | 2026-12-07 | Sharp 원본 ROM과 비교: U35 = SP-1002를 고친 판(63% 같은 자리 일치, 비트 손상 흔적 없음), U50 = 일본판 CG의 가타카나 → 한글 자모, ¥ → ₩ (나머지 192자 동일) → [docs/06](docs/06-rom-comparison.md) |
 | 2026-12-07 | Sharp 원본 ROM을 `ref/sharp/`에 보관, 비교 스크립트 `tools/compare_rom.py` 추가, 지금까지의 분석 과정을 [docs/07](docs/07-analysis-log.md)에 기록 |
+| 2026-12-07 | MAME(`mz80kj`)에서 이 기계 ROM으로 부팅 시험: "** MZ MONITOR VER4.0 **"와 프롬프트 정상, 한글 자모 표시 확인 → ROM은 정상, 고장은 하드웨어 쪽 ([docs/07 9절](docs/07-analysis-log.md#9-mame-에뮬레이터-부팅-시험)) |
 
 ## 참고
 - Sharp MZ-80K 개요·회로: <https://original.sharpmz.org/mz-80k/>
