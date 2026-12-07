@@ -149,7 +149,13 @@
 
 ### 9. MAME 에뮬레이터 부팅 시험
 
-이 기계의 ROM 두 개를 MAME의 `mz80kj`(Sharp MZ-80K 일본판) 드라이버에 넣어 부팅해 봤습니다. 비교 기준으로는 Sharp 원본 ROM을 썼습니다.
+이 기계의 ROM 두 개를 MAME에서 부팅해 봤습니다. 비교 기준으로는 Sharp 원본 ROM을 썼습니다.
+
+1. **1차:** 기존 `mz80kj`(Sharp MZ-80K 일본판) 드라이버에 우리 ROM을 대체 파일로 넣었습니다. 이 방식은 체크섬 경고가 납니다.
+2. **2차 (현재 방식):** MAME 소스에 이 기계 전용 세트 **`mz80c`**를 추가했습니다. 덤프 파일을 그대로 읽으므로 경고가 나지 않습니다.
+   - 패치와 빌드 스크립트는 [`mame/`](../mame/)에 있습니다.
+   - `mz80c`는 `mz80k` 하드웨어 설정을 그대로 씁니다. U50이 비트 7 = 왼쪽 점이라 `mz80k` 화면과 맞습니다.
+   - FDIF ROM은 이 보드에 없으므로 넣지 않았습니다.
 
 **MAME 빌드**
 
@@ -163,17 +169,23 @@
   D:\msys64\usr\bin\bash.exe -lc 'make SUBTARGET=mz80 SOURCES=src/mame/sharp/mz80.cpp MINGW64=/ucrt64 REGENIE=1 -j4'
   ```
 
+  이 과정은 [`mame/build_mz80.ps1`](../mame/build_mz80.ps1)에 스크립트로 정리했습니다 (패치 적용 + 빌드).
+- 새 세트는 `mz80.cpp`에 넣는 것만으로는 목록에 나오지 않습니다. 드라이버 목록이 `src/mame/mame.lst`에서 생성되기 때문입니다. 그래서 `mame.lst`에도 `mz80c`를 추가했습니다.
 - 기존 `build/mingw-gcc/obj/x64/Release/emu.h.gch`(2026-11-02)는 현재 GCC 16.2가 invalid로 거부했습니다. 그래서 `emu.h.gch.old`로 이름을 바꾸고 새로 만들었습니다.
 - `-j12`에서는 `emumem_mview.cpp` 컴파일 중 메모리가 부족했습니다. `-j4`로 빌드했습니다.
 
 **ROM 세트 구성** (`python tools/mame_boot.py` → `build/mame/`, 저장소에는 올리지 않음)
 
-| MAME 파일 | 원본 세트 (`sharp`) | 이 기계 (`mz80c`) | 비고 |
-| --- | --- | --- | --- |
-| `sp1002.rom` | `ref/sharp/sp1002.rom` | `rom/U35_M-ROM_V4.bin` | 모니터 `$0000` |
-| `mz80k.jpn` | `80kcgj` 비트 반전 | U50 비트 반전 | 화면이 실제로 그리는 CG입니다. MAME `mz80kj`는 비트 0을 왼쪽 점으로 그리고, 우리 덤프는 비트 7이 왼쪽입니다 |
-| `80kcgj.rom` | `80kcgj` | U50 | 둘째 CG 뱅크 (화면에는 안 씀) |
-| `mz80kfdif.rom` | `FF` × 1KB | `FF` × 1KB | 플로피 인터페이스 ROM. 이 보드에는 없고 덤프도 없음 |
+이 기계는 `mz80c` 드라이버로 실행하며, 드라이버가 읽는 파일 이름은 이렇습니다: `u35_m-rom_v4.bin` ← `rom/U35_M-ROM_V4.bin`, `u50_cg-rom.bin` ← `rom/U50_CG-ROM.bin`. 체크섬이 맞아 경고가 나지 않습니다.
+
+원본 비교는 기존 `mz80kj` 드라이버로 합니다. 갖고 있지 않은 파일은 대체 파일을 넣었습니다.
+
+| MAME 파일 | 넣은 것 | 비고 |
+| --- | --- | --- |
+| `sp1002.rom` | `ref/sharp/sp1002.rom` | 모니터 `$0000` |
+| `mz80k.jpn` | `80kcgj` 비트 반전 | 화면이 실제로 그리는 CG입니다. MAME `mz80kj`는 비트 0을 왼쪽 점으로 그립니다. 원본 `mz80k.jpn` 덤프는 갖고 있지 않습니다 |
+| `80kcgj.rom` | `80kcgj` | 둘째 CG 뱅크 (화면에는 안 씀) |
+| `mz80kfdif.rom` | `FF` × 1KB | 플로피 인터페이스 ROM (덤프 없음) |
 
 - 체크섬이 다른 파일이 있으면 MAME는 "WRONG CHECKSUMS" 경고를 내고 키 입력을 기다리며 멈춥니다.
 - `-seconds_to_run`을 300초 이하로 주면 이 경고 화면이 생략됩니다 (`ui.cpp`).
@@ -181,7 +193,7 @@
 
 **결과**
 
-| | 원본 SP-1002 + 일본판 CG | 이 기계 U35 + U50 |
+| | 원본 SP-1002 + 일본판 CG (`mz80kj`) | 이 기계 U35 + U50 (`mz80c`) |
 | --- | --- | --- |
 | 부팅 화면 | ![](../analysis/mame_boot_sharp.png) | ![](../analysis/mame_boot_mz80c.png) |
 | 문자 00–FF | ![](../analysis/mame_chars_sharp.png) | ![](../analysis/mame_chars_mz80c.png) |

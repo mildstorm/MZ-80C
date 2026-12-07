@@ -1,0 +1,43 @@
+diff --git a/src/mame/mame.lst b/src/mame/mame.lst
+index 7c8dc19ab9b..6d04bd3cf97 100644
+--- a/src/mame/mame.lst
++++ b/src/mame/mame.lst
+@@ -43500,6 +43500,7 @@ fw700ger
+ 
+ @source:sharp/mz80.cpp
+ mz80a
++mz80c
+ mz80k
+ mz80kj
+ 
+diff --git a/src/mame/sharp/mz80.cpp b/src/mame/sharp/mz80.cpp
+index 5a60f29c492..e01a3a27f4a 100644
+--- a/src/mame/sharp/mz80.cpp
++++ b/src/mame/sharp/mz80.cpp
+@@ -368,6 +368,20 @@ ROM_START( mz80kj )
+ 	ROM_LOAD( "80kcgj.rom",    0x0800, 0x0800, CRC(7767f11e) SHA1(8dc88d088b2e7d3198bf856bd44d364fb6e5cfa4) )
+ ROM_END
+ 
++// Korean MZ-80K clone "MZ-80C" (board silkscreen "MZ80", parts dated up to 1983).
++// Dumped from the board: https://github.com/mildstorm/MZ-80C
++// - U35 NEC D2732D labelled "V4": SP-1002 monitor patched to "** MZ  MONITOR VER4.0 **"
++// - U50 Hitachi HN462716: Japanese CG (80kcgj) with katakana 81-BF replaced by Hangul jamo, DD = Won sign;
++//   stored with bit 7 = leftmost dot, so it uses the mz80k (not mz80kj) screen
++// - no floppy interface ROM on the board
++ROM_START( mz80c )
++	ROM_REGION( 0x10000, "maincpu", 0 )
++	ROM_LOAD( "u35_m-rom_v4.bin", 0x0000, 0x1000, CRC(749cccf4) SHA1(8a3e742827f02a0fa0d8baeafe4e120210c169b8) )
++
++	ROM_REGION( 0x1000, "chargen", ROMREGION_ERASEFF )
++	ROM_LOAD( "u50_cg-rom.bin",   0x0000, 0x0800, CRC(c6349fa4) SHA1(38439c047be175174235304ef7677c49002696d1) )
++ROM_END
++
+ ROM_START( mz80a )
+ 	ROM_REGION( 0x10000, "maincpu", 0 )
+ 	ROM_LOAD( "sa1510.rom",  0x0000, 0x1000, CRC(ae63ab39) SHA1(3c2180c52fc470131ba668a6c16e77656adeccf8) )
+@@ -380,4 +394,5 @@ ROM_END
+ //    YEAR  NAME    PARENT  COMPAT  MACHINE  INPUT  CLASS       INIT        COMPANY  FULLNAME             FLAGS
+ COMP( 1979, mz80kj, 0,      0,      mz80kj,  mz80k, mz80_state, init_mz80k, "Sharp", "MZ-80K (Japanese)", 0 )
+ COMP( 1979, mz80k,  mz80kj, 0,      mz80k,   mz80k, mz80_state, init_mz80k, "Sharp", "MZ-80K",            0 )
++COMP( 1983, mz80c,  mz80kj, 0,      mz80k,   mz80k, mz80_state, init_mz80k, "<unknown>", "MZ-80C (Korean MZ-80K clone)", 0 )
+ COMP( 1982, mz80a,  0,      0,      mz80a,   mz80a, mz80_state, init_mz80k, "Sharp", "MZ-80A",            0 )

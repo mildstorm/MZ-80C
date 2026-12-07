@@ -32,6 +32,7 @@ IC 84개를 기능 블록별 색으로 표시한 배치도입니다. 굵은 자�
 | [05-rom-dump-list](docs/05-rom-dump-list.md) | ROM 덤프 해시, 모니터 문자열, CG-ROM 글꼴 |
 | [06-rom-comparison](docs/06-rom-comparison.md) | Sharp 원본 ROM(SP-1002, 일본판·유럽판 CG)과 바이트 비교 |
 | [07-analysis-log](docs/07-analysis-log.md) | **분석 작업 기록**: 무엇을 어떻게 했는지, 판단 근거, 실수와 교훈 (날짜별로 이어 씀) |
+| [mame](mame/) | MAME에 이 기계 전용 드라이버 `mz80c`를 추가하는 소스 패치와 빌드 스크립트 |
 | [ref/sharp](ref/sharp/) | 비교용 Sharp 원본 ROM (SP-1002, 80kcg, 80kcgj)과 출처·해시 |
 
 그림은 스크립트로 다시 만들 수 있습니다: `python tools/draw_block_map.py` (블록 배치도 + docs/03), `python tools/draw_chip_map.py` (칩 방향도 + docs/04), `python tools/draw_cgrom.py` (CG-ROM 글꼴), `python tools/compare_rom.py` (원본 ROM 비교 결과 + 글꼴 비교 그림), `python tools/mame_boot.py` (MAME 부팅 화면, mz80 빌드 필요), `python tools/grid_crop.py` (좌표 격자 크롭). 부품을 고칠 때는 `data/bom.csv`만 수정하고 두 스크립트를 다시 실행합니다.
@@ -169,6 +170,7 @@ MZ-80C/
 ├── docs/          ← 01 개요 … 06 ROM 비교, 07 분석 작업 기록
 ├── rom/           ← 이 기계의 ROM 덤프 (U35 모니터, U50 CG-ROM)
 ├── ref/sharp/     ← 비교용 Sharp 원본 ROM
+├── mame/          ← MAME 드라이버 패치(mz80c)와 빌드 스크립트
 ├── analysis/      ← 생성된 그림·결과 (배치도, 글꼴, rom_compare.txt)
 └── tools/         ← 그림·문서·비교 스크립트 (Python + Pillow)
 ```
@@ -185,6 +187,7 @@ MZ-80C/
 | 2026-12-07 | Sharp 원본 ROM과 비교: U35 = SP-1002를 고친 판(63% 같은 자리 일치, 비트 손상 흔적 없음), U50 = 일본판 CG의 가타카나 → 한글 자모, ¥ → ₩ (나머지 192자 동일) → [docs/06](docs/06-rom-comparison.md) |
 | 2026-12-07 | Sharp 원본 ROM을 `ref/sharp/`에 보관, 비교 스크립트 `tools/compare_rom.py` 추가, 지금까지의 분석 과정을 [docs/07](docs/07-analysis-log.md)에 기록 |
 | 2026-12-07 | MAME(`mz80kj`)에서 이 기계 ROM으로 부팅 시험: "** MZ MONITOR VER4.0 **"와 프롬프트 정상, 한글 자모 표시 확인 → ROM은 정상, 고장은 하드웨어 쪽 ([docs/07 9절](docs/07-analysis-log.md#9-mame-에뮬레이터-부팅-시험)) |
+| 2026-12-07 | MAME 소스에 이 기계 전용 드라이버 `mz80c`를 추가(덤프를 그대로 읽어 체크섬 경고 없음). 패치와 빌드 스크립트를 [`mame/`](mame/)에 저장 |
 
 ## 참고
 - Sharp MZ-80K 개요·회로: <https://original.sharpmz.org/mz-80k/>
